@@ -28,26 +28,36 @@
           <span class="player-label">Horizontal</span>
           <strong id="count-h">0</strong>
           <span class="unit">towels</span>
-          <span class="status" id="status-h">Your turn</span>
+          <span class="status" id="status-h">Ready</span>
         </div>
         <div class="score-card vertical" id="score-v">
           <span class="player-label">Vertical</span>
           <strong id="count-v">0</strong>
           <span class="unit">towels</span>
-          <span class="status" id="status-v">Waiting</span>
+          <span class="status" id="status-v">Ready</span>
         </div>
       </section>
 
-      <main class="stage">
+      <section class="setup" id="setup" aria-label="Choose who goes first">
+        <p class="setup-label">Who goes first?</p>
+        <div class="setup-choices">
+          <button type="button" class="start-choice horizontal" data-start="H">
+            Horizontal
+          </button>
+          <button type="button" class="start-choice vertical" data-start="V">
+            Vertical
+          </button>
+        </div>
+      </section>
+
+      <main class="stage" id="stage" hidden>
         <div id="canvas-host"></div>
-        <p class="hint" id="hint">
-          Horizontal turn: click a square to lay a sideways towel.
-        </p>
+        <p class="hint" id="hint"></p>
       </main>
 
       <footer class="footer">
         <p id="result" class="result" hidden></p>
-        <button type="button" id="reset" class="reset">New game</button>
+        <button type="button" id="reset" class="reset" hidden>New game</button>
       </footer>
     </div>
     <script src="sketch.js"></script>

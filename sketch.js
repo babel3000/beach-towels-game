@@ -23,22 +23,32 @@ let currentPlayer;
 let scores;
 let done;
 let gameOver;
+let gameStarted = false;
 let hoverCell = null;
 let boardOrigin;
 let cellSize;
 let boardSize;
 let canvasSize;
+let canvasReady = false;
 
 function setup() {
   const host = document.getElementById("canvas-host");
   canvasSize = Math.min(540, Math.floor(host.clientWidth || 540));
   const canvas = createCanvas(canvasSize, canvasSize);
   canvas.parent("canvas-host");
+  canvasReady = true;
+  noLoop();
 
-  document.getElementById("reset").addEventListener("click", resetGame);
+  document.getElementById("reset").addEventListener("click", showSetup);
+  document.querySelectorAll(".start-choice").forEach((button) => {
+    button.addEventListener("click", () => {
+      startGame(button.dataset.start);
+    });
+  });
   window.addEventListener("resize", handleResize);
 
-  resetGame();
+  clearBoardState();
+  showSetup();
   updateLayout();
 }
 
@@ -59,19 +69,45 @@ function updateLayout() {
   boardOrigin = createVector(padding, padding);
 }
 
-function resetGame() {
+function clearBoardState(startingPlayer = "H") {
   board = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
   towels = [];
-  currentPlayer = "H";
+  currentPlayer = startingPlayer;
   scores = { H: 0, V: 0 };
   done = { H: false, V: false };
   gameOver = false;
+  gameStarted = false;
   hoverCell = null;
-  refreshPlayerAvailability();
+}
+
+function showSetup() {
+  clearBoardState();
+  document.getElementById("setup").hidden = false;
+  document.getElementById("stage").hidden = true;
+  document.getElementById("reset").hidden = true;
+  document.getElementById("result").hidden = true;
   syncHud();
+  if (canvasReady) noLoop();
+}
+
+function startGame(startingPlayer) {
+  clearBoardState(startingPlayer);
+  gameStarted = true;
+  refreshPlayerAvailability();
+
+  document.getElementById("setup").hidden = true;
+  document.getElementById("stage").hidden = false;
+  document.getElementById("reset").hidden = false;
+
+  syncHud();
+  handleResize();
+  updateLayout();
+  loop();
+  redraw();
 }
 
 function draw() {
+  if (!canvasReady || !gameStarted) return;
   drawBeachBackdrop();
   drawBoard();
   drawTowels();
@@ -133,7 +169,7 @@ function drawTowels() {
 }
 
 function drawHoverPreview() {
-  if (gameOver || done[currentPlayer] || !hoverCell) return;
+  if (!gameStarted || gameOver || done[currentPlayer] || !hoverCell) return;
 
   const cells = placementFor(currentPlayer, hoverCell.col, hoverCell.row);
   if (!cells || !canPlace(cells)) return;
@@ -186,7 +222,7 @@ function mouseDragged() {
 }
 
 function mousePressed() {
-  if (gameOver || done[currentPlayer]) return;
+  if (!gameStarted || gameOver || done[currentPlayer]) return;
 
   const cell = cellFromMouse();
   if (!cell) return;
@@ -308,13 +344,25 @@ function syncHud() {
   const hint = document.getElementById("hint");
   const result = document.getElementById("result");
 
-  scoreH.classList.toggle("active", !gameOver && currentPlayer === "H" && !done.H);
-  scoreV.classList.toggle("active", !gameOver && currentPlayer === "V" && !done.V);
-  scoreH.classList.toggle("done", done.H);
-  scoreV.classList.toggle("done", done.V);
+  scoreH.classList.toggle(
+    "active",
+    gameStarted && !gameOver && currentPlayer === "H" && !done.H
+  );
+  scoreV.classList.toggle(
+    "active",
+    gameStarted && !gameOver && currentPlayer === "V" && !done.V
+  );
+  scoreH.classList.toggle("done", gameStarted && done.H);
+  scoreV.classList.toggle("done", gameStarted && done.V);
 
   statusH.textContent = statusText("H");
   statusV.textContent = statusText("V");
+
+  if (!gameStarted) {
+    result.hidden = true;
+    result.textContent = "";
+    return;
+  }
 
   if (gameOver) {
     hint.textContent = "No more towels fit on the sand.";
@@ -340,6 +388,7 @@ function syncHud() {
 }
 
 function statusText(playerId) {
+  if (!gameStarted) return "Ready";
   if (done[playerId] && gameOver) return "Finished";
   if (done[playerId]) return "No moves left";
   if (currentPlayer === playerId) return "Your turn";

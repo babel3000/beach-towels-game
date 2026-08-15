@@ -202,6 +202,69 @@ h1 {
   border-radius: 1.5rem;
 }
 
+.setup {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1rem 0.25rem;
+  animation: rise 700ms ease-out 140ms both;
+}
+
+.setup[hidden],
+.stage[hidden],
+.reset[hidden],
+.result[hidden] {
+  display: none !important;
+}
+
+.setup-label {
+  margin: 0;
+  font-family: "Fredoka", sans-serif;
+  font-size: clamp(1.35rem, 4vw, 1.75rem);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.setup-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  width: min(100%, 420px);
+}
+
+.start-choice {
+  appearance: none;
+  border: 0;
+  border-radius: 1.1rem;
+  padding: 1.1rem 1rem;
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--foam);
+  cursor: pointer;
+  box-shadow: 0 12px 28px var(--shadow);
+  transition:
+    transform 180ms ease,
+    filter 180ms ease;
+}
+
+.start-choice.horizontal {
+  background: linear-gradient(160deg, var(--horizontal-soft), var(--horizontal));
+}
+
+.start-choice.vertical {
+  background: linear-gradient(160deg, var(--vertical-soft), var(--vertical));
+}
+
+.start-choice:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.05);
+}
+
+.start-choice:active {
+  transform: translateY(0);
+}
+
 .hint,
 .result {
   margin: 0;
