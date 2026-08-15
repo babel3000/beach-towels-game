@@ -4,7 +4,9 @@ A two-player browser game built with [p5.js](https://p5js.org/). Lay as many tow
 
 ## Play
 
-Open the live site once GitHub Pages is enabled, or run it locally:
+**Live:** [https://babel3000.github.io/beach-towels-game/](https://babel3000.github.io/beach-towels-game/)
+
+Or run it locally:
 
 ```bash
 python3 -m http.server 8765
