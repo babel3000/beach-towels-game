@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Beach Towels</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.3/lib/p5.min.js"></script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <p class="eyebrow">Two players · one board</p>
+        <h1>Beach Towels</h1>
+        <p class="tagline">
+          Lay the most towels. One of you goes sideways, the other upright.
+        </p>
+      </header>
+
+      <section class="scores" aria-live="polite">
+        <div class="score-card horizontal" id="score-h">
+          <span class="player-label">Horizontal</span>
+          <strong id="count-h">0</strong>
+          <span class="unit">towels</span>
+          <span class="status" id="status-h">Your turn</span>
+        </div>
+        <div class="score-card vertical" id="score-v">
+          <span class="player-label">Vertical</span>
+          <strong id="count-v">0</strong>
+          <span class="unit">towels</span>
+          <span class="status" id="status-v">Waiting</span>
+        </div>
+      </section>
+
+      <main class="stage">
+        <div id="canvas-host"></div>
+        <p class="hint" id="hint">
+          Horizontal turn: click a square to lay a sideways towel.
+        </p>
+      </main>
+
+      <footer class="footer">
+        <p id="result" class="result" hidden></p>
+        <button type="button" id="reset" class="reset">New game</button>
+      </footer>
+    </div>
+    <script src="sketch.js"></script>
+  </body>
+</html>
